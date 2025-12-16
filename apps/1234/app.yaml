@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: 1234
+  namespace: argocd
+  labels:
+    backstage.io/kubernetes-id: 1234
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/tiago-g-silva/1234.git
+    targetRevision: main
+    path: .
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
