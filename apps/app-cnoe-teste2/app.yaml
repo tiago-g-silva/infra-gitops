@@ -10,11 +10,12 @@ spec:
   source:
     repoURL: https://github.com/tiago-g-silva/app-cnoe-teste2.git
     targetRevision: main
-    path: .
+    path: manifests
   destination:
     server: https://kubernetes.default.svc
     namespace: default
   syncPolicy:
     automated:
       prune: true
+
       selfHeal: true
