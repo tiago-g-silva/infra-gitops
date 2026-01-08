@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cnoe-test-appv3
+  namespace: argocd
+  labels:
+    backstage.io/kubernetes-id: cnoe-test-appv3
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/tiago-g-silva/cnoe-test-appv3.git
+    targetRevision: main
+    path: .
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
