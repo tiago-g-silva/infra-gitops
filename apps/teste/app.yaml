@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: teste
+  namespace: argocd
+  labels:
+    backstage.io/kubernetes-id: teste
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/tiago-g-silva/teste.git
+    targetRevision: main
+    path: .
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
